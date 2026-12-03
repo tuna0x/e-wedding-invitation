@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Thiệp Cưới • Tham Khảo &amp; Biến Tấu Chỉnh Chu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,300;1,9..144,100,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="mono" style="color:var(--accent);">BẢN HOÀN THIỆN CHỈNH CHU • DÀNH CHO LỄ CƯỚI THẬT</div>
+      <h1>Thiệp Cưới <em>Bespoke</em> Studio</h1>
+      <p>
+        Đã hoàn thiện toàn bộ văn phong cưới hỏi tiếng Việt trang trọng, tích hợp ảnh cưới fine-art editorial, nút lưu lịch hẹn <code>.ics</code>, sổ lưu bút lưu bền vững, và chế độ link gửi khách sạch hoàn toàn (không dính giao diện chỉnh sửa).
+      </p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button id="btn-copy-guest-link" class="btn-ghost" type="button">🔗 COPY LINK GỬI KHÁCH</button>
+      <a id="open-tab" class="btn-accent" href="card.html?preset=editorial-kinetic" target="_blank">↗ XEM BẢN GỬI KHÁCH</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="mono">01 / BA BẢN THIẾT KẾ HIỆN CÓ</div>
+      <div class="concept-list">
+        <article class="concept-item is-active" data-preset="editorial-kinetic">
+          <div class="mono" style="color:var(--accent);">BẢN 1 • PHONG CÁCH ĐƠN GIẢN</div>
+          <h3>Tối Giản Kem Ngà &amp; Phong Thư 3D</h3>
+          <p>Phong thư 3D kem ngà ấm nhẹ với con dấu sáp vàng, giữ nguyên bố cục tối giản thanh lịch, chữ ép kim và lịch tháng 12.</p>
+          <div class="tags"><span>Đơn giản</span><span>Phong thư 3D</span><span>Kem ngà</span></div>
+        </article>
+
+        <article class="concept-item" data-preset="obsidian-cinema">
+          <div class="mono" style="color:var(--accent);">BẢN 2 • PHONG CÁCH HIỆN ĐẠI</div>
+          <h3>Tương Tác Hiện Đại &amp; Vé Xé Đêm Tiệc</h3>
+          <p>Mở màn kéo xé cuống vé mời, đèn rọi Spotlight theo chuột, Voice Note sóng âm, nút Nâng Ly Chúc Phúc &amp; Mini-Quiz vui.</p>
+          <div class="tags"><span>Xé vé mời</span><span>Spotlight</span><span>Nâng ly</span><span>Mini-Quiz</span></div>
+        </article>
+
+        <article class="concept-item" data-preset="blush-botanical">
+          <div class="mono" style="color:var(--accent);">BẢN 3 • MẪU HỒNG PHẤN HOA LÁ (THEO VIDEO TIKTOK)</div>
+          <h3>Blush Lavender &amp; Slate Blue</h3>
+          <p>Dựng chuẩn theo video TikTok Minh Anh: phong bì hồng phấn hoa lá, 3 thẻ bật lên, ngày Dec 20, Polaroid đôi, thẻ sự kiện viền kép &amp; ảnh kết Lời cảm ơn.</p>
+          <div class="tags"><span>Hồng phấn</span><span>Xanh Slate</span><span>Album 2 cột</span><span>Tim đếm ngược</span></div>
+        </article>
+      </div>
+
+      <div class="mono" style="margin-top:4px;">02 / BIẾN TẤU &amp; THÔNG TIN CƯỚI THẬT</div>
+      <div class="mixer-box">
+        <div>
+          <label>CHỦ ĐỀ &amp; BỐ CỤC</label>
+          <select id="mix-theme">
+            <option value="editorial-kinetic">Bản 1 • Đơn Giản (Kem Ngà &amp; Nâu Đồng)</option>
+            <option value="obsidian-cinema">Bản 2 • Hiện Đại (Đen Tuyền &amp; Champagne)</option>
+            <option value="blush-botanical">Bản 3 • Hồng Phấn &amp; Xanh Slate (TikTok)</option>
+          </select>
+        </div>
+        <div>
+          <label>HIỆU ỨNG NỀN CANVAS</label>
+          <select id="mix-fx">
+            <option value="gold-ember">Hạt sáng Champagne ấm áp</option>
+            <option value="star-warp">Bầu trời sao 3D chiều sâu</option>
+            <option value="silk-waves">Dải lụa sóng tương tác chuột</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label>CHÚ RỂ</label>
+            <input id="mix-groom" type="text" value="Minh Khang" />
+          </div>
+          <div>
+            <label>CÔ DÂU</label>
+            <input id="mix-bride" type="text" value="Thảo Vy" />
+          </div>
+        </div>
+        <div>
+          <label>TÊN KHÁCH MỜI (CÁ NHÂN HÓA LINK)</label>
+          <input id="mix-guest" type="text" value="Anh Minh &amp; Gia Đình" />
+        </div>
+        <div>
+          <label>THAY ẢNH CƯỚI CỦA BẠN (XEM THỬ NGAY)</label>
+          <input id="mix-photo" type="file" accept="image/*" />
+        </div>
+        <button id="btn-apply" class="btn-accent" type="button">✦ CẬP NHẬT THIỆP XEM THỬ</button>
+      </div>
+    </aside>
+
+    <section class="stage-pane">
+      <div class="stage-controls">
+        <div style="display:flex;gap:8px;">
+          <button id="mode-desktop" class="btn-ghost is-active" type="button">🖥 KHUNG RỘNG</button>
+          <button id="mode-mobile" class="btn-ghost" type="button">📱 ĐIỆN THOẠI 390PX</button>
+        </div>
+        <button id="btn-reload" class="btn-ghost" type="button">↻ XEM LẠI MÀN MỞ</button>
+      </div>
+
+      <div id="viewport-frame" class="viewport-frame">
+        <iframe id="preview-frame" src="card.html?preset=editorial-kinetic&preview=1" title="Xem trước thiệp cưới"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = {
+      'editorial-kinetic': { fx: 'gold-ember', theme: 'editorial-kinetic', groom: 'Minh Khang', bride: 'Thảo Vy' },
+      'obsidian-cinema': { fx: 'star-warp', theme: 'obsidian-cinema', groom: 'Minh Khang', bride: 'Thảo Vy' },
+      'blush-botanical': { fx: 'gold-ember', theme: 'blush-botanical', groom: 'Minh Khang', bride: 'Thảo Vy' },
+    };
+
+    const frame = document.getElementById('preview-frame');
+    const openTab = document.getElementById('open-tab');
+    const vp = document.getElementById('viewport-frame');
+
+    function buildQueryString(includePreview) {
+      const qs = new URLSearchParams({
+        fx: document.getElementById('mix-fx').value,
+        theme: document.getElementById('mix-theme').value,
+        groom: document.getElementById('mix-groom').value.trim() || 'Minh Khang',
+        bride: document.getElementById('mix-bride').value.trim() || 'Thảo Vy',
+        khach: document.getElementById('mix-guest').value.trim() || 'Quý Khách & Gia Đình',
+      });
+      if (includePreview) qs.set('preview', '1');
+      return `card.html?${qs.toString()}`;
+    }
+
+    function loadCurrent(presetKey) {
+      if (presetKey) {
+        frame.src = `card.html?preset=${encodeURIComponent(presetKey)}&preview=1`;
+        openTab.href = `card.html?preset=${encodeURIComponent(presetKey)}`;
+      } else {
+        frame.src = buildQueryString(true);
+        openTab.href = buildQueryString(false);
+      }
+    }
+
+    document.querySelectorAll('.concept-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.concept-item').forEach((x) => x.classList.remove('is-active'));
+        item.classList.add('is-active');
+        const key = item.dataset.preset;
+        const p = PRESETS[key];
+        document.getElementById('mix-fx').value = p.fx;
+        document.getElementById('mix-theme').value = p.theme;
+        document.getElementById('mix-groom').value = p.groom;
+        document.getElementById('mix-bride').value = p.bride;
+        loadCurrent(key);
+      });
+    });
+
+    document.getElementById('btn-apply').addEventListener('click', () => {
+      document.querySelectorAll('.concept-item').forEach((x) => x.classList.remove('is-active'));
+      loadCurrent(null);
+    });
+
+    document.getElementById('mix-photo').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        try { localStorage.setItem('wedding_custom_hero', dataUrl); } catch (_) {}
+        frame.contentWindow.postMessage({ type: 'UPDATE_HERO_PHOTO', dataUrl }, '*');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btn-copy-guest-link').addEventListener('click', () => {
+      const fullUrl = new URL(openTab.getAttribute('href'), window.location.href).href;
+      if (navigator.clipboard) navigator.clipboard.writeText(fullUrl);
+      const btn = document.getElementById('btn-copy-guest-link');
+      btn.textContent = '✓ ĐÃ COPY LINK GỬI KHÁCH';
+      setTimeout(() => (btn.textContent = '🔗 COPY LINK GỬI KHÁCH'), 2200);
+    });
+
+    document.getElementById('mode-desktop').addEventListener('click', (e) => {
+      vp.classList.remove('is-mobile');
+      e.target.classList.add('is-active');
+      document.getElementById('mode-mobile').classList.remove('is-active');
+    });
+
+    document.getElementById('mode-mobile').addEventListener('click', (e) => {
+      vp.classList.add('is-mobile');
+      e.target.classList.add('is-active');
+      document.getElementById('mode-desktop').classList.remove('is-active');
+    });
+
+    document.getElementById('btn-reload').addEventListener('click', () => {
+      frame.src = frame.src;
+    });
+  </script>
+</body>
+</html>
