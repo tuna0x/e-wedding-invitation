@@ -2038,3 +2038,174 @@ body:not(.gate-locked) .hero-bg-photo {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+.envelope-hero-section.style-blush .env-pocket {
+  width: 100%;
+  height: 100%;
+}
+
+/* Edition 3 opened envelope: two large photos on top, Save the Date card in front below */
+.envelope-hero-section.style-blush .env-hero-stage.is-opened {
+  margin-top: 184px;
+}
+
+.envelope-hero-section.style-blush .env-botanical.top-bloom {
+  top: -188px;
+}
+
+.envelope-hero-section.style-blush .pop-polaroid.center-l,
+.envelope-hero-section.style-blush .pop-polaroid.right-p {
+  width: 154px;
+  padding: 7px 7px 20px;
+}
+
+.envelope-hero-section.style-blush .pop-polaroid img {
+  height: 188px;
+}
+
+.envelope-hero-section.style-blush .pop-polaroid.center-l {
+  left: calc(50% - 156px);
+}
+
+.envelope-hero-section.style-blush .pop-polaroid.right-p {
+  left: calc(50% + 2px);
+  right: auto;
+}
+
+.envelope-hero-section.style-blush .pop-ticket {
+  left: calc(50% - 112px);
+  width: 224px;
+  height: 102px;
+  grid-template-columns: 22px 1fr;
+  z-index: 5;
+}
+
+.envelope-hero-section.style-blush .pop-ticket-body {
+  padding: 8px 6px;
+  justify-content: center;
+}
+
+.envelope-hero-section.style-blush .env-couple-condensed {
+  font-size: clamp(1.35rem, 6.4vw, 2.65rem);
+  white-space: nowrap;
+}
+
+.envelope-hero-section.style-blush .env-couple-condensed .and-script {
+  margin: 0 5px;
+}
+
+/* Thank-you banner sits on the lower part of the photo (.style-blush had reset it to display:block) */
+[data-theme="blush-botanical"] .closing-thankyou-hero.style-blush {
+  display: flex;
+  min-height: max(560px, min(1000px, 148vw));
+}
+
+[data-theme="blush-botanical"] .closing-slate-overlay {
+  padding: 56px 22px 40px;
+  background: linear-gradient(180deg, rgba(82, 98, 134, 0) 0, rgba(82, 98, 134, 0.72) 70px, rgba(82, 98, 134, 0.88) 100%);
+  backdrop-filter: none;
+}
+
+/* Music control: small round disc only, so it covers less of the card */
+[data-theme="blush-botanical"] .vinyl-widget {
+  right: 10px;
+  bottom: 10px;
+  padding: 4px;
+  gap: 0;
+  opacity: 0.85;
+}
+
+[data-theme="blush-botanical"] .vinyl-widget > div:not(.vinyl-disc) {
+  display: none;
+}
+
+/* Edition 3: pure white background, without the warm dots that read as stains on white */
+[data-theme="blush-botanical"] {
+  --bg: #ffffff;
+  --bg-alt: #faf7f9;
+}
+
+[data-theme="blush-botanical"] #fx-canvas {
+  display: none;
+}
+
+/* Edition 3: photo first, invitation text below it on white instead of over the photo */
+[data-theme="blush-botanical"] .hero-cinematic {
+  min-height: 0;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 0 8px;
+}
+
+[data-theme="blush-botanical"] .hero-cinematic .hero-bg-photo {
+  position: static;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  transform: none;
+}
+
+[data-theme="blush-botanical"] .hero-cinematic .hero-scrim {
+  display: none;
+}
+
+[data-theme="blush-botanical"] .hero-cinematic .hero-content {
+  width: 100%;
+  padding: 30px 20px 0;
+}
+
+[data-theme="blush-botanical"] .hero-cinematic .hero-names-overlay {
+  font-size: clamp(1.7rem, 8vw, 3.4rem);
+  line-height: 1.25;
+  white-space: nowrap;
+  background: none;
+  color: var(--text);
+  animation: none;
+}
+
+[data-theme="blush-botanical"] .hero-cinematic .hero-subtitle-line,
+[data-theme="blush-botanical"] .hero-cinematic .hero-content > .eyebrow-serif {
+  text-wrap: balance;
+}
+
+/* Edition 3: wedding calligraphy for the couple's names (full Vietnamese diacritics) */
+[data-theme="blush-botanical"] .env-couple-condensed,
+[data-theme="blush-botanical"] .hero-cinematic .hero-names-overlay,
+[data-theme="blush-botanical"] .polaroid-frame .name-caps {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-theme="blush-botanical"] .envelope-hero-section.style-blush .env-couple-condensed {
+  font-size: clamp(2.1rem, 9.6vw, 3.6rem);
+  line-height: 1.5;
+}
+
+[data-theme="blush-botanical"] .hero-cinematic .hero-names-overlay {
+  font-size: clamp(2.3rem, 11vw, 4.2rem);
+  line-height: 1.5;
+}
+
+[data-theme="blush-botanical"] .hero-cinematic .hero-names-overlay em {
+  font-family: inherit;
+  font-style: normal;
+}
+
+[data-theme="blush-botanical"] .env-couple-condensed .and-script {
+  font-family: inherit;
+  font-weight: 400;
+}
+
+[data-theme="blush-botanical"] .polaroid-frame .name-caps {
+  font-size: 2.1rem;
+  line-height: 1.5;
+}
+
+/* Only one attendance choice left: let it span the full row */
+#blush-attend-pills .blush-attend-chip:only-child {
+  flex: 1 1 100%;
+  grid-column: 1 / -1;
+}
+

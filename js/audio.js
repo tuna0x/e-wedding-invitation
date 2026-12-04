@@ -3,12 +3,30 @@
  * Generates gentle harp/piano arpeggios so background music works offline
  * without relying on external MP3 URLs that can expire.
  */
+// Second of the song where playback begins (e.g. 65 = 1:05). It also loops back to here.
+const SONG_START_SECONDS = 0; // assets/music/mot-doi.mp3 is already cut to start at 1:17 of the song
+
 class WeddingAudioEngine {
   constructor() {
     this.ctx = null;
     this.isPlaying = false;
     this.timer = null;
     this.step = 0;
+    // Background song: drop an mp3 at this path. The synthesized melody is the fallback.
+    this.song = new Audio('assets/music/mot-doi.mp3?v=2');
+    this.song.addEventListener('loadedmetadata', () => {
+      if (SONG_START_SECONDS < this.song.duration) this.song.currentTime = SONG_START_SECONDS;
+    });
+    this.song.addEventListener('ended', () => {
+      this.song.currentTime = SONG_START_SECONDS < this.song.duration ? SONG_START_SECONDS : 0;
+      if (this.isPlaying) this.song.play();
+    });
+    this.song.preload = 'auto';
+    this.songFailed = false;
+    this.song.addEventListener('error', () => {
+      this.songFailed = true;
+      if (this.isPlaying && !this.timer) this.startSynth();
+    });
     // Gentle Cmaj7 -> Am9 -> Fmaj7 -> G6 romantic progression
     this.chords = [
       [261.63, 329.63, 392.00, 493.88, 523.25],
@@ -71,9 +89,20 @@ class WeddingAudioEngine {
   }
 
   start() {
-    this.ensureContext();
-    if (!this.ctx || this.isPlaying) return;
+    if (this.isPlaying) return;
     this.isPlaying = true;
+    if (this.songFailed) {
+      this.startSynth();
+      return;
+    }
+    this.song.play().catch((err) => {
+      if (err.name === 'NotSupportedError' && this.isPlaying && !this.timer) this.startSynth();
+    });
+  }
+
+  startSynth() {
+    this.ensureContext();
+    if (!this.ctx) return;
     const tick = () => {
       if (!this.isPlaying) return;
       const chordIdx = Math.floor(this.step / 5) % this.chords.length;
@@ -88,6 +117,7 @@ class WeddingAudioEngine {
 
   stop() {
     this.isPlaying = false;
+    this.song.pause();
     if (this.timer) {
       clearInterval(this.timer);
       this.timer = null;

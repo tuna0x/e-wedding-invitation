@@ -4,31 +4,14 @@
  * - Bản 2 (obsidian-cinema):   Modern Obsidian Velvet + Tear-Off Ticket + Spotlight + Voice + Quiz
  * - Bản 3 (blush-botanical):   TikTok Minh Anh Blush Floral -> Inline 3-Insert Envelope Hero & 9 Sections
  */
-const WEDDING_PRESETS = {
-  'editorial-kinetic': {
-    theme: 'editorial-kinetic',
-    gate: 'curtain-split',
-    fx: 'gold-ember',
-    groom: 'Minh Khang',
-    bride: 'Thảo Vy',
-    guest: 'Quý Khách & Gia Đình',
-  },
-  'obsidian-cinema': {
-    theme: 'obsidian-cinema',
-    gate: 'cinema-letterbox',
-    fx: 'star-warp',
-    groom: 'Minh Khang',
-    bride: 'Thảo Vy',
-    guest: 'Quý Khách & Gia Đình',
-  },
-  'blush-botanical': {
-    theme: 'blush-botanical',
-    gate: 'inline-envelope',
-    fx: 'gold-ember',
-    groom: 'Minh Khang',
-    bride: 'Thảo Vy',
-    guest: 'Quý Khách & Gia Đình',
-  },
+// The only edition of this invitation
+const WEDDING_CARD = {
+  theme: 'blush-botanical',
+  gate: 'inline-envelope',
+  fx: 'gold-ember',
+  groom: 'Hoàng Việt',
+  bride: 'Thu Gấm',
+  guest: 'Quý Khách & Gia Đình',
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -38,27 +21,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const params = new URLSearchParams(window.location.search);
-  const presetKey = params.get('preset') || 'editorial-kinetic';
-  const preset = WEDDING_PRESETS[presetKey] || WEDDING_PRESETS['editorial-kinetic'];
-
-  if (params.get('preview') === '1') {
-    document.body.classList.add('is-preview');
-  }
-
   const config = {
-    theme: params.get('theme') || preset.theme,
-    gate: params.get('gate') || preset.gate,
-    fx: params.get('fx') || preset.fx,
-    groom: params.get('groom') || preset.groom,
-    bride: params.get('bride') || preset.bride,
-    guest: params.get('khach') || params.get('guest') || preset.guest,
-    dateText: params.get('date') || '20.12.2026',
-    venue: params.get('venue') || 'Diamond Palace, Quận 1, TP. Hồ Chí Minh',
-    groomParents: params.get('gp') || 'Ông Nguyễn Văn An',
-    brideParents: params.get('bp') || 'Ông Lê Hoàng Dũng',
+    theme: WEDDING_CARD.theme,
+    gate: WEDDING_CARD.gate,
+    fx: WEDDING_CARD.fx,
+    groom: params.get('groom') || WEDDING_CARD.groom,
+    bride: params.get('bride') || WEDDING_CARD.bride,
+    guest: params.get('khach') || params.get('guest') || WEDDING_CARD.guest,
+    dateText: params.get('date') || '19 - 20.12.2026',
+    venue: params.get('venue') || 'Ngõ 208, Khu 4, Đáp Cầu, P. Vũ Ninh, TP. Bắc Ninh',
+    groomParents: params.get('gp') || 'Ông Nguyễn Văn Toản',
+    brideParents: params.get('bp') || 'Ông Nguyễn Văn Bảy',
   };
 
   applyWeddingConfig(config);
+  if (config.theme === 'blush-botanical' && !params.get('date')) {
+    document.querySelectorAll('[data-weekday]').forEach((el) => (el.textContent = 'Thứ Bảy & Chủ Nhật'));
+  }
 
   const syncHeroPhotos = (src) => {
     document.querySelectorAll('.js-sync-hero').forEach((img) => { img.src = src; });
@@ -236,9 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
       env3Opened = true;
       envInline.classList.add('is-opened');
 
-      const joinWord = document.getElementById('env-join-word');
-      if (joinWord) joinWord.textContent = 'and';
-
       audio.playChimeBurst();
       setTimeout(() => { audio.start(); syncAudioUI(); }, 350);
 
@@ -267,9 +243,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 0.14)
         .to('.env-botanical.top-bloom', { opacity: 1, y: -10, duration: 0.85, ease: 'power2.out' }, 0.42)
         .to('.env-botanical.top-left', { y: 150, x: -2, rotation: -8, duration: 0.95, ease: 'power2.inOut' }, 0.25)
-        .to('.pop-ticket', { opacity: 1, y: -92, x: -4, rotation: -7, scale: 1, duration: 0.95, ease: 'power3.out' }, 0.5)
-        .to('.pop-polaroid.center-l', { opacity: 1, y: -104, x: 0, rotation: -1, scale: 1, duration: 0.95, ease: 'power3.out' }, 0.62)
-        .to('.pop-polaroid.right-p', { opacity: 1, y: -92, x: 4, rotation: 7, scale: 1, duration: 1.0, ease: 'power3.out' }, 0.72);
+        .to('.pop-ticket', { opacity: 1, y: -4, x: 0, rotation: -1.5, scale: 1, duration: 0.8, ease: 'power3.out' }, 1.05)
+        .to('.pop-polaroid.center-l', { opacity: 1, y: -146, x: 0, rotation: -4, scale: 1, duration: 0.95, ease: 'power3.out' }, 0.55)
+        .to('.pop-polaroid.right-p', { opacity: 1, y: -146, x: 0, rotation: 4, scale: 1, duration: 1.0, ease: 'power3.out' }, 0.68);
     });
   }
 
@@ -293,9 +269,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHoldToToast(celebration, audio);
   initMiniQuiz();
 
-  document.getElementById('btn-replay-gate').addEventListener('click', () => {
-    window.location.reload();
-  });
 
   // Scroll Progress
   const progressBar = document.getElementById('scroll-progress');
@@ -578,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  startCountdown();
+  startCountdown(config.theme === 'blush-botanical' ? Date.parse('2026-12-19T10:00:00+07:00') : null);
 
   // Lightbox Zoom
   const lbModal = document.getElementById('lightbox-modal');
@@ -677,31 +650,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // QR Gift Modal
-  const modal = document.getElementById('gift-modal');
-  document.querySelectorAll('.js-open-gift').forEach((btn) => {
-    btn.addEventListener('click', () => modal.classList.add('is-open'));
-  });
-  document.getElementById('btn-close-gift').addEventListener('click', () => modal.classList.remove('is-open'));
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
-
-  const bankData = {
-    groom: { title: `Nhà Trai — ${config.groom}`, info: 'Vietcombank • 1029 8888 6868', acc: '102988886868' },
-    bride: { title: `Nhà Gái — ${config.bride}`, info: 'Techcombank • 1903 6688 9999', acc: '190366889999' },
-  };
-  let activeBank = 'groom';
-  document.querySelectorAll('[data-bank]').forEach((b) => {
-    b.addEventListener('click', () => {
-      activeBank = b.dataset.bank;
-      document.getElementById('qr-title').textContent = bankData[activeBank].title;
-      document.getElementById('qr-bank-info').textContent = bankData[activeBank].info;
-    });
-  });
-  document.getElementById('btn-copy-stk').addEventListener('click', () => {
-    const acc = bankData[activeBank].acc;
-    if (navigator.clipboard) navigator.clipboard.writeText(acc);
-    showToast(`Đã sao chép số tài khoản: ${acc}`);
-  });
 });
 
 function applyWeddingConfig(config) {
@@ -724,8 +672,8 @@ function applyWeddingConfig(config) {
   document.title = `Thiệp Cưới ${config.groom} & ${config.bride}`;
 }
 
-function startCountdown() {
-  const target = Date.now() + 18 * 86400000 + 17 * 3600000 + 4 * 60000 + 10000;
+function startCountdown(fixedTarget) {
+  const target = fixedTarget || Date.now() + 18 * 86400000 + 17 * 3600000 + 4 * 60000 + 10000;
   const pad = (n) => String(n).padStart(2, '0');
   const tick = () => {
     const diff = Math.max(0, target - Date.now());
