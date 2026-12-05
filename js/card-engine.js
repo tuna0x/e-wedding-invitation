@@ -223,8 +223,9 @@ document.addEventListener('DOMContentLoaded', () => {
       env3Opened = true;
       envInline.classList.add('is-opened');
 
-      audio.playChimeBurst();
-      setTimeout(() => { audio.start(); syncAudioUI(); }, 350);
+      // start the song directly inside the tap so phone browsers allow it
+      audio.start();
+      syncAudioUI();
 
       if (!hasGSAP) {
         document.body.classList.remove('gate-locked');
