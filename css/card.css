@@ -2209,3 +2209,13 @@ body:not(.gate-locked) .hero-bg-photo {
   grid-column: 1 / -1;
 }
 
+
+/* Main photo is a full-length shot: show the whole 2:3 frame so the dress is not cut */
+[data-theme="blush-botanical"] .hero-cinematic #hero-photo-modern {
+  aspect-ratio: 2 / 3;
+}
+
+/* Great Vibes names stay on one line without being cut off on 360-390px phones */
+[data-theme="blush-botanical"] .hero-cinematic .hero-names-overlay {
+  font-size: clamp(1.9rem, 9.4vw, 4.2rem);
+}

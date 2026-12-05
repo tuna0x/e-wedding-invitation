@@ -14,6 +14,14 @@ const WEDDING_CARD = {
   guest: 'Quý Khách & Gia Đình',
 };
 
+// Google Apps Script web app that appends each reply to the couple's private sheet
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwQQxgys8i-3GhuMWFfNeVNZyQkUK4YhCmLTFleditthkALlJyiRyvtRgz36B12kFNK/exec';
+
+async function sendReply(fields) {
+  const res = await fetch(RSVP_ENDPOINT, { method: 'POST', body: new URLSearchParams(fields) });
+  if (!res.ok || (await res.text()).trim() !== 'ok') throw new Error('Reply was not saved');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const hasGSAP = typeof window.gsap !== 'undefined';
   if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
@@ -637,11 +645,27 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    blushForm.addEventListener('submit', (e) => {
+    const submitBtn = blushForm.querySelector('[type="submit"]');
+    const submitLabel = submitBtn.textContent;
+
+    blushForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitBtn.disabled) return;
       const name = document.getElementById('blush-name').value.trim() || 'Quý khách';
       const rel = document.getElementById('blush-rel').value.trim() || 'Khách quý';
       const wish = document.getElementById('blush-wish').value.trim() || 'Chúc hai bạn trăm năm hạnh phúc!';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang gửi...';
+      try {
+        await sendReply({ name, rel, attend: blushAttend, wish });
+      } catch (err) {
+        // keep what the guest typed so they can try again
+        showToast('Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại nhé.');
+        return;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }
       saveWish({ name, side: rel, rsvpChoice: blushAttend, count: '1+', wish });
       celebration.fire();
       audio.playChimeBurst();
